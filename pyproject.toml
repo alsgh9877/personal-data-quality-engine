@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-data-quality-engine"
+version = "0.1.1"
+description = "읽기 전용 개인 생활 데이터 품질·정합성 점검 엔진 (KST 경계, 소비 중복·환불, 수면·활동·위치, 출처 신선도)"
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+personal-data-quality = "personal_data_quality.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
